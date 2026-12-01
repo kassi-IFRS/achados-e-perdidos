@@ -178,7 +178,7 @@ var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function norm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim()}
-
+ 
 /* ---------- dados ---------- */
 var CATS=["Documentos","Eletrônicos","Chaves","Roupas e acessórios","Garrafas e utensílios","Material escolar","Outros"];
 var LOCAIS=["Biblioteca","Refeitório","Bloco de salas","Ginásio","Estacionamento","Pátio","Outro local"];
@@ -222,7 +222,7 @@ function me(){return DB.session?DB.users.filter(function(u){return u.id===DB.ses
 function userById(id){return DB.users.filter(function(u){return u.id===id})[0]}
 function itemById(id){return DB.items.filter(function(i){return i.id===+id})[0]}
 function first(n){return String(n).split(" ")[0]}
-
+ 
 /* ---------- utilitários de UI ---------- */
 var app=$("#app"), flash=null, nextRoute=null, S={q:"",cat:"",local:"",data:"",ord:"recentes"};
 function toast(msg,undo){
@@ -260,7 +260,7 @@ function showSummary(form,msg){var b=document.createElement("div");b.className="
 function failForm(form,errs){clearErrs(form);var firstId=null;Object.keys(errs).forEach(function(k){setErr(form,k,errs[k]);if(!firstId)firstId=k});showSummary(form);var el=$("#"+firstId,form);if(el)el.focus()}
 function contactOk(c){c=String(c||"").trim();if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c))return "email";var d=c.replace(/\D/g,"");if(d.length>=10&&d.length<=13&&/^[\d\s()+\-.]+$/.test(c))return "tel";return null}
 function nc(c){var k=contactOk(c);return k==="email"?String(c).trim().toLowerCase():String(c).replace(/\D/g,"")}
-
+ 
 /* ---------- cabeçalho ---------- */
 function header(route){
   var u=me(),nav="";
@@ -270,7 +270,7 @@ function header(route){
     nav+=u?'<span class="who">Olá, '+esc(first(u.nome))+'</span><button class="hb" data-act="logout" type="button">Sair</button>':(route==="entrar"?"":'<a class="hb btn sm" href="#entrar" style="color:var(--onhdr);border-color:var(--onhdr);background:transparent">Entrar</a>')}
   $("#nav").innerHTML=nav;
 }
-
+ 
 /* ---------- telas ---------- */
 function activeItems(){return DB.items.filter(function(i){return i.status==="ativo"})}
 function card(it){return '<a class="ic" href="#item-'+it.id+'">'+thumb(it)+'<span class="tx"><span class="nm">'+esc(it.nome)+'</span><span class="mt">'+esc(it.local)+' · '+fmt(it.data)+'</span><span>'+chipT(it.tipo)+'</span></span></a>'}
@@ -423,7 +423,7 @@ function viewDone(){
   var f=flash;if(!f||!f.page){go("inicio");return null}
   return '<div class="center card" style="margin-top:12px">'+banner("ok","<b>"+esc(f.title)+"</b>")+'<h1 style="font-size:22px">'+esc(f.h)+'</h1><p class="mut">'+esc(f.text)+'</p><div class="stack" style="margin-top:14px">'+f.actions.map(function(a,i){return '<a class="btn'+(i===0?" pri":"")+' block" href="#'+a[1]+'">'+esc(a[0])+'</a>'}).join("")+'</div></div>';
 }
-
+ 
 /* ---------- roteamento ---------- */
 function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
 var AUTH=/^(perdido|achado|meus-itens|contato-\d+|editar-\d+|mensagens-\d+|moderacao)$/;
@@ -454,7 +454,7 @@ function route(){
   window.scrollTo(0,0);
   var t=$("h1",app);if(t){t.setAttribute("tabindex","-1");try{t.focus({preventScroll:true})}catch(e){}}
 }
-
+ 
 /* ---------- foto ---------- */
 function initPhoto(){
   var pv=$("#pv"),pick=$("#pickBtn"),rm=$("#rmBtn");
@@ -470,7 +470,7 @@ function initPhoto(){
     r.readAsDataURL(f);e.target.value="";
   });
 }
-
+ 
 /* ---------- ações ---------- */
 function doResolve(id){var it=itemById(id);it.status="resolvido";it.resolvidoEm=today();saveDB()}
 var acts={
@@ -509,7 +509,7 @@ var acts={
     l.forEach(function(i){i.status="arquivado"});saveDB();route();toast(l.length+(l.length===1?" anúncio arquivado.":" anúncios arquivados."),function(){l.forEach(function(i){i.status="resolvido"});saveDB();route()})}
 };
 function isDirty(f){return formState.dirty}
-
+ 
 /* ---------- formulários ---------- */
 var forms={
   search:function(f){S.q=$("#q",f).value.trim();S.cat=$("#cat",f)?$("#cat",f).value:S.cat;S.local=$("#local",f)?$("#local",f).value:S.local;S.data=$("#data",f)?$("#data",f).value:S.data;
@@ -550,7 +550,7 @@ var forms={
 };
 function welcome(u,novo){DB.session=u.id;saveDB();var n=nextRoute;nextRoute=null;
   flash={page:true,title:"Você entrou como "+u.nome+".",h:novo?"Cadastro feito. Bem-vindo(a), "+first(u.nome)+"!":"Que bom ver você, "+first(u.nome)+".",text:"Seu contato não fica público: é usado só para a devolução.",actions:[["Continuar",n&&!(n==="moderacao"&&!u.admin)?n:(u.admin?"moderacao":"inicio")]]};go("feito")}
-
+ 
 /* ---------- eventos globais ---------- */
 document.addEventListener("click",function(e){
   var el=e.target.closest&&e.target.closest("[data-act]");if(!el)return;
@@ -600,6 +600,7 @@ function avSecs(){return AV&&AV.t0?Math.max(0,Math.round((Date.now()-AV.t0)/1000
   "#avbar button,#avbar a.b{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--pri);background:var(--surface);color:var(--pri);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}"+
   "#avbar .p{background:var(--acc);border-color:var(--acc);color:var(--onacc)}"+
   "#avbar table{border-collapse:collapse;font-size:13px;margin-top:4px}#avbar td,#avbar th{padding:2px 10px 2px 0;text-align:left}"+
+  "#avfim{position:fixed;inset:0;z-index:100;background:rgba(10,40,40,.72);display:flex;align-items:center;justify-content:center;padding:16px}#avfim .cx{background:var(--surface);color:var(--ink);border-radius:16px;max-width:440px;width:100%;padding:24px 20px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35)}#avfim h2{margin:0 0 8px;font-size:22px}#avfim p{margin:0 0 16px;line-height:1.45}#avfim a.go{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:var(--acc);color:var(--onacc);font-weight:700;font-size:18px;text-decoration:none}#avfim button{margin-top:12px;background:none;border:0;color:var(--pri);font:inherit;text-decoration:underline;cursor:pointer;min-height:44px}"+
   "body.hasav{padding-bottom:var(--avh,150px)}body.hasav #toast{bottom:calc(var(--avh,150px) + 12px)}";
   document.head.appendChild(st);
   var bar=document.createElement("div");bar.id="avbar";bar.setAttribute("role","region");bar.setAttribute("aria-label","Avaliação do site");
@@ -609,6 +610,16 @@ function avSecs(){return AV&&AV.t0?Math.max(0,Math.round((Date.now()-AV.t0)/1000
     if(AVAL_ENT["t"+k])q.push("entry."+AVAL_ENT["t"+k]+"="+encodeURIComponent(r.ok?String(r.s):"desistiu"));
     if(AVAL_ENT["e"+k])q.push("entry."+AVAL_ENT["e"+k]+"="+encodeURIComponent(String(r.err||0)))});
     return AVAL_FORM+(AVAL_FORM.indexOf("?")<0?"?":"&")+q.join("&")}
+  var endT=null;
+  function showEnd(){
+    if(!AVAL_FORM||document.getElementById("avfim")||AV.endSeen)return;
+    var o=document.createElement("div");o.id="avfim";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
+    var n=10;
+    o.innerHTML='<div class="cx"><h2>Quase lá! Falta só o formulário</h2><p>Você terminou as 4 tarefas. Agora responda o formulário com a sua opinião. Os tempos já vão preenchidos.</p><a class="go" href="'+esc(pre())+'">Abrir o formulário</a><p style="margin:12px 0 0;font-size:14px">Abrindo sozinho em <b id="avn">'+n+'</b> s</p><button type="button" id="avx">Agora não</button></div>';
+    document.body.appendChild(o);
+    endT=setInterval(function(){n--;var e=document.getElementById("avn");if(e)e.textContent=n;if(n<=0){clearInterval(endT);location.href=pre()}},1000);
+    document.getElementById("avx").onclick=function(){clearInterval(endT);AV.endSeen=true;avSave();o.remove()};
+  }
   function paint(){
     clearInterval(tick);var i=AV.i,h="";
     if(i>=4){
@@ -623,10 +634,11 @@ function avSecs(){return AV&&AV.t0?Math.max(0,Math.round((Date.now()-AV.t0)/1000
         var r=AV.res[i-1];
         h='<div class="in"><div class="tx"><b>'+(r.ok?"Tarefa "+TASKS[i-1].k+" concluída em "+avFmt(r.s):"Tarefa "+TASKS[i-1].k+" registrada como não concluída")+'</b>Pronto, o tempo foi guardado. Quando quiser, passe para a próxima.</div><div class="bt"><button type="button" class="p" data-av="start">Começar a tarefa '+T.k+'</button></div></div>';
       }else{
-        h='<div class="in"><div class="tx"><b>'+(i===0?"Avaliação do site: 4 tarefas curtas":"Próxima: tarefa "+T.k)+'</b>'+(i===0?"Participação voluntária e anônima: você pode parar quando quiser. O teste avalia o site, não você. O tempo é medido sozinho, do botão “Começar” até você terminar. Faça sem pedir ajuda. Ao clicar em Começar, você concorda em participar.":esc(T.t))+'</div><div class="bt"><button type="button" class="p" data-av="start">Começar a tarefa '+T.k+'</button></div></div>';
+        h='<div class="in"><div class="tx"><b>'+(i===0?"Avaliação do site: 4 tarefas curtas":"Próxima: tarefa "+T.k)+'</b>'+(i===0?"Participação voluntária: você pode parar quando quiser. O teste avalia o site, não você. Seu nome será pedido no formulário só para a professora conferir quem participou. O tempo é medido sozinho, do botão “Começar” até você terminar. Faça sem pedir ajuda. Ao clicar em Começar, você concorda em participar.":esc(T.t))+'</div><div class="bt"><button type="button" class="p" data-av="start">Começar a tarefa '+T.k+'</button></div></div>';
       }
     }
     bar.innerHTML=h;
+    if(i>=4)showEnd();
     document.documentElement.style.setProperty("--avh",(bar.offsetHeight+4)+"px");
     var el=document.getElementById("avt");if(el)tick=setInterval(function(){var e=document.getElementById("avt");if(e)e.textContent=avFmt(avSecs())},1000);
   }
@@ -645,8 +657,9 @@ function avSecs(){return AV&&AV.t0?Math.max(0,Math.round((Date.now()-AV.t0)/1000
   failForm=function(form,errs){if(AV.t0){AV.err++;avSave()}return ofail(form,errs)};
   paint();
 })();
-
+ 
 route();
 })();
-
+ 
 </script>
+ 
