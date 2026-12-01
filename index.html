@@ -624,7 +624,7 @@ function avSecs(){return AV&&AV.t0?Math.max(0,Math.round((Date.now()-AV.t0)/1000
   function showIntro(){
     if(document.getElementById("avint")||AV.introSeen||AV.i!==0||AV.t0)return;
     var o=document.createElement("div");o.id="avint";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
-    o.innerHTML='<div class="cx"><h2>Vamos testar o site</h2><ol><li><b class="n">1</b><span>Faça <b>4 tarefas</b> curtas no site.</span></li><li><b class="n">2</b><span>O tempo conta <b>sozinho</b>.</span></li><li class="imp"><b class="n">3</b><span><b>No fim, responda o formulário.</b> Sem ele, a sua ajuda não vale!</span></li></ol><button type="button" class="go" id="avgo">Entendi. Ver a 1ª tarefa</button><small>Participação voluntária. Você pode parar quando quiser. O teste avalia o site, não você. Seu nome será pedido no formulário só para a professora conferir quem participou.</small></div>';
+    o.innerHTML='<div class="cx"><h2>Vamos testar o site</h2><ol><li><b class="n">1</b><span>Faça <b>4 tarefas</b> curtas no site.</span></li><li><b class="n">2</b><span>O tempo conta <b>sozinho</b>.</span></li><li class="imp"><b class="n">3</b><span><b>No fim, responda o formulário.</b> Sem ele, a sua ajuda não vale!</span></li></ol><button type="button" class="go" id="avgo">Entendi. Ver a 1ª tarefa</button><small>Participação voluntária. Você pode parar quando quiser. O teste avalia o site, não você. O formulário pede o seu e-mail só para a professora conferir quem participou.</small></div>';
     document.body.appendChild(o);
     document.getElementById("avgo").onclick=function(){AV.introSeen=true;avSave();o.remove();paint()};
   }
@@ -655,7 +655,7 @@ function avSecs(){return AV&&AV.t0?Math.max(0,Math.round((Date.now()-AV.t0)/1000
         var r=AV.res[i-1];
         h='<div class="in"><div class="tx">'+steps()+'<b>'+(r.ok?"Tarefa "+TASKS[i-1].k+" concluída em "+avFmt(r.s):"Tarefa "+TASKS[i-1].k+" registrada como não concluída")+'</b>Pronto, o tempo foi guardado. Quando quiser, passe para a próxima.</div><div class="bt"><button type="button" class="p" data-av="start">Começar a tarefa '+T.k+'</button></div></div>';
       }else{
-        h='<div class="in"><div class="tx">'+steps()+'<b>'+(i===0?"Avaliação do site: 4 tarefas curtas":"Próxima: tarefa "+T.k)+'</b>'+(i===0?"Participação voluntária: você pode parar quando quiser. O teste avalia o site, não você. Seu nome será pedido no formulário só para a professora conferir quem participou. O tempo é medido sozinho, do botão “Começar” até você terminar. Faça sem pedir ajuda. Ao clicar em Começar, você concorda em participar.":esc(T.t))+'</div><div class="bt"><button type="button" class="p" data-av="start">Começar a tarefa '+T.k+'</button></div></div>';
+        h='<div class="in"><div class="tx">'+steps()+'<b>'+(i===0?"Avaliação do site: 4 tarefas curtas":"Próxima: tarefa "+T.k)+'</b>'+(i===0?"Participação voluntária: você pode parar quando quiser. O teste avalia o site, não você. O formulário pede o seu e-mail só para a professora conferir quem participou. O tempo é medido sozinho, do botão “Começar” até você terminar. Faça sem pedir ajuda. Ao clicar em Começar, você concorda em participar.":esc(T.t))+'</div><div class="bt"><button type="button" class="p" data-av="start">Começar a tarefa '+T.k+'</button></div></div>';
       }
     }
     bar.innerHTML=h;
